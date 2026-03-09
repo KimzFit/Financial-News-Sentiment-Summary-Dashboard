@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: financial_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Map ฐานข้อมูล SQLite ไว้ด้านนอก Container เพื่อไม่ให้ข้อมูลหายตอนปิดรันใหม่
+      - ./backend/news_data.db:/app/news_data.db
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: financial_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: always

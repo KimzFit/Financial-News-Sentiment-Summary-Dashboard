@@ -1,0 +1,8 @@
+
+backend/__pycache__
+backend/local.env
+backend/.env
+.venv
+__pycache__
+
+node_modules
